@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To Do List | Axel Uriel Cheo Espinosa · Grupo 5F</title>
+  <link rel="icon" type="image/svg+xml" href="icono.svg" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app-head">
+      <div class="brand">
+        <img src="icono.svg" alt="" width="44" height="44" />
+        <div>
+          <h1>To Do List</h1>
+          <p class="author">Axel Uriel Cheo Espinosa · Grupo: 5F</p>
+        </div>
+      </div>
+      <p class="counter" id="counter" aria-live="polite"></p>
+    </header>
+
+    <form id="form" novalidate>
+      <label for="input" class="sr-only">Nueva tarea</label>
+      <input type="text" id="input" name="text" placeholder="¿Qué tienes que hacer hoy?" autocomplete="off" />
+      <button type="submit" class="btn-add">Agregar</button>
+    </form>
+    <p class="form-msg" id="form-msg" role="alert"></p>
+
+    <ul class="list" id="list-tasks"></ul>
+
+    <p class="footer-note">Proyecto 13 · CBTIS No. 16 “Enrique Flores Magón”, Atlixco, Puebla</p>
+  </main>
+  <template id="template-task">
+    <li class="task">
+      <p class="task-text"></p>
+      <div class="actions">
+        <button type="button" class="icon-btn check" data-action="check" aria-label="Marcar como completada" title="Completar">
+          <svg viewBox="0 0 24 24" aria-hidden="true" pointer-events="none"><polyline points="4 12.5 9.5 18 20 6.5"/></svg>
+        </button>
+        <button type="button" class="icon-btn undo" data-action="undo" aria-label="Deshacer: volver a pendiente" title="Deshacer">
+          <svg viewBox="0 0 24 24" aria-hidden="true" pointer-events="none"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+        </button>
+        <button type="button" class="icon-btn delete" data-action="delete" aria-label="Eliminar tarea" title="Eliminar">
+          <svg viewBox="0 0 24 24" aria-hidden="true" pointer-events="none"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg>
+        </button>
+      </div>
+    </li>
+  </template>
+</body>
+</html>
